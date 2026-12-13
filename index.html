@@ -113,12 +113,12 @@ function burstSmall(){for(let i=0;i<5;i++)fly('💗',true)}
 const box=add('<h2>Pick a gift box</h2><div class="stars"></div><p aria-live="polite">Choose one.</p>');
 ['A big virtual hug, if you want one 🤗','A wish that your favourite food finds you today 🍰','A promise to cheer for you in every exam 📚'].forEach(t=>{const b=document.createElement('button');b.textContent='🎁';b.setAttribute('aria-label','Gift box');b.onclick=()=>{box.querySelector('p').textContent=t;burstSmall()};box.querySelector('.stars').append(b)});
 const all=[...main.children];all.forEach((s,i)=>{s.hidden=i>0;if(i<all.length-1){const b=document.createElement('button');b.textContent='Next surprise 🎁';b.style.marginTop='2rem';b.onclick=()=>{s.hidden=true;all[i+1].hidden=false;scrollTo(0,0);burstSmall()};s.append(b)}});
-</script><div id="yt" style="position:fixed;right:8px;bottom:8px;width:200px;height:200px;z-index:20;visibility:hidden"><div id="p"></div></div>
+</script><div id="sp" style="position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:20;visibility:hidden;border-radius:12px;overflow:hidden"><div id="p"></div></div>
 <script>
-let player,ready=false;
-function onYouTubeIframeAPIReady(){player=new YT.Player('p',{width:200,height:200,videoId:'wRqJVxxA08c',playerVars:{start:27,playsinline:1},events:{onReady:()=>ready=true,onStateChange:e=>{document.getElementById('music').textContent=e.data===1?'Pause our song':'Play our song';if(e.data===0){player.seekTo(27);player.playVideo()}}}})}
-document.getElementById('music').onclick=()=>{document.getElementById('yt').style.visibility='visible';if(!ready)return;player.getPlayerState()===1?player.pauseVideo():player.playVideo()};
-document.body.style.paddingBottom='220px';
+let ctrl,started=false,sought=false;const END=9999;
+window.onSpotifyIframeApiReady=A=>{A.createController(document.getElementById('p'),{uri:'spotify:track:6rPDrn83Edjzk3MCwRIoBI',width:'100%',height:80},c=>{ctrl=c;c.addListener('playback_update',e=>{const d=e.data;if(d&&!d.isPaused&&!sought&&d.position<5000&&!d.isBuffering){sought=true;c.seek(17)}if(d&&d.position>=END*1000){c.pause();c.seek(17)}document.getElementById('music').textContent=d&&!d.isPaused?'Pause our song':'Play our song'})})};
+document.getElementById('music').onclick=()=>{document.getElementById('sp').style.visibility='visible';if(!ctrl)return;if(!started){started=true;ctrl.loadUri('spotify:track:6rPDrn83Edjzk3MCwRIoBI',false,17);setTimeout(()=>ctrl.play(),600)}else ctrl.togglePlay()};
+document.body.style.paddingBottom='110px';
 </script>
-<script src="https://www.youtube.com/iframe_api"></script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body></html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday</title>
+<meta name="claude:search" content="A birthday page for Manasvi with a night sky, tappable stars that reveal sweet notes, a candle to blow out and a soft lofi tune.">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#232153;--deep:#3a2d6b;--moon:#ffe9a8;--rose:#ff9fbb;--ink:#fff6fb;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--sky)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(var(--sky),var(--deep));color:var(--ink);font:1.3rem/1.5 Gaegu,cursive;text-align:center}
+main{max-width:30rem;margin:auto;padding:2.5rem 1.25rem}
+section{margin-bottom:3.5rem}
+h1,h2{font-family:Fraunces,serif;font-weight:500;line-height:1.15;margin:.5rem 0}
+h1{font-size:3rem}h2{font-size:1.6rem}
+.moon{width:6rem;height:6rem;border-radius:50%;margin:0 auto 1.5rem;box-shadow:-1.4rem .8rem 0 var(--moon);transform:translate(.7rem,-.4rem)}
+button{font:inherit;cursor:pointer;border:0;border-radius:2rem;background:var(--rose);color:var(--sky);padding:.5rem 1.4rem;font-weight:700}
+button:focus-visible{outline:3px solid var(--moon);outline-offset:3px}
+.stars{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.stars button{background:none;color:var(--moon);font-size:3rem;padding:0 .4rem}
+.stars button.on{color:var(--rose)}
+#note{min-height:5rem}
+.cake{font-size:5rem;line-height:1.2}
+[hidden]{display:none!important}
+#intro{min-height:85vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#intro{position:fixed;inset:0;overflow:hidden}
+#env{position:relative;width:min(94vw,34rem);aspect-ratio:3/2;padding:0;border-radius:1rem;background:#e86f93;perspective:900px;animation:bob 3s ease-in-out infinite}
+#env i{position:absolute;display:block;transition:1s}
+.flap{inset:0 0 40% 0;background:#ff8fb0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:3}
+.front{inset:0;background:var(--rose);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2;border-radius:1rem}
+.card{left:8%;right:8%;top:8%;bottom:8%;background:var(--ink);color:var(--sky);font:700 2rem Gaegu,cursive;font-style:normal;padding-top:1rem;z-index:1}
+.seal{left:50%;top:48%;translate:-50% -50%;font-size:3.5rem;font-style:normal;z-index:4;animation:beat 1s infinite}
+#env.open{animation:none;translate:0 3rem}
+#env.open .flap{transform:rotateX(180deg);z-index:0}
+#env.open .card{transform:translateY(-65%);transition-delay:.7s}
+#env.open .seal{opacity:0}
+.fly{position:fixed;pointer-events:none;z-index:9}
+.moon{animation:glow 3s ease-in-out infinite alternate}
+.stars button{animation:beat 1.6s ease-in-out infinite}
+h1{animation:glow2 2s ease-in-out infinite alternate}
+details[open]{animation:pop .5s}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-1deg)}}
+@keyframes beat{50%{scale:1.2}}
+@keyframes glow{to{filter:drop-shadow(0 0 1.2rem var(--moon))}}
+@keyframes glow2{to{text-shadow:0 0 1.2rem var(--rose)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#pop{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;background:var(--sky);animation:pop .6s ease-out}
+#pop h2{font-size:3rem;color:var(--moon)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){#pop{animation:none}}
+details{background:#ffffff1a;border-radius:1rem;padding:.7rem 1rem;margin:.6rem 0}
+summary{cursor:pointer;font-weight:700}
+</style></head><body>
+<div id="intro"><p>Manasvi, something is waiting for you</p><button id="env" aria-label="Open the envelope"><i class="card">For Manasvi 🤍</i><i class="front"></i><i class="flap"></i><i class="seal">❤️</i></button><p>Tap to open</p></div>
+<div id="pop" role="dialog" aria-label="Happy birthday" hidden><div class="cake">🎉</div><h2>Happy Birthday, Manasvi!</h2><button id="go">See your surprise</button></div>
+<main hidden>
+<section>
+<div class="moon"></div>
+<h1>Happy Birthday</h1>
+<p>December ki solah,<br>aur yeh raat sirf tumhare naam.</p>
+<button id="music">Play our song</button>
+</section>
+<section>
+<h2>Tap the stars</h2>
+<div class="stars" id="stars"></div>
+<p id="note" aria-live="polite">Each one is hiding a little note.</p>
+</section>
+<section>
+<h2>Why you’re special</h2>
+<details><summary>The way you are</summary>You never have to try to be someone worth noticing.</details>
+<details><summary>What you do to a day</summary>An ordinary day feels better with you in it.</details>
+<details><summary>What I wish for you</summary>Big dreams, calm nights and people who treat you gently.</details>
+</section>
+<section>
+<h2>Your birthday coupons</h2>
+<details><summary>🍫 Coupon one</summary>One chocolate treat, whenever you ask.</details>
+<details><summary>🎧 Coupon two</summary>A playlist made for your mood.</details>
+<details><summary>👂 Coupon three</summary>One long rant, fully listened to.</details>
+</section>
+<section>
+<h2>Make a wish</h2>
+<div class="cake" id="cake">🕯️<br>🎂</div>
+<p id="wish">Close your eyes first.</p>
+<button id="blow">Blow the candle</button>
+</section>
+<section>
+<h2>One last thing, Manasvi</h2>
+<p>Out of 365 days, 16 December is the one I’m most thankful for, because it brought you here. You already know I like you. Today I only want you to feel how special you are, just as you are.</p>
+<p>Happy birthday, Mannu 🤍</p>
+</section>
+</main>
+<script>
+const notes=["Your smile can fix a boring day.","I hope this year is as kind to you as you deserve.","Of all my projects, this one was my favourite to make.","May your exams be easy and your cake be huge.","The world got a little nicer on 16 December."];
+const $=id=>document.getElementById(id);
+notes.forEach((t,i)=>{const b=document.createElement('button');b.textContent='★';b.setAttribute('aria-label','Star '+(i+1));b.onclick=()=>{b.classList.add('on');$('note').textContent=t};$('stars').append(b)});
+$('blow').onclick=()=>{burst();$('cake').innerHTML='✨<br>🎂';$('wish').textContent='Wish sent. I hope it comes true, Mannu.'};
+let ctx,timer,step=0;
+const chords=[[261.6,329.6,392,493.9],[220,261.6,329.6,392],[174.6,220,261.6,329.6],[196,246.9,293.7,349.2]];
+function play(){const c=chords[step++%4];c.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.18;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+2.4);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+2.5)})}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function fly(ch,up){if(calm)return;const s=document.createElement('span');s.className='fly';s.textContent=ch;s.style.left=Math.random()*95+'vw';s.style[up?'bottom':'top']='-3rem';s.style.fontSize=1+Math.random()*1.5+'rem';document.body.append(s);s.animate([{transform:'none'},{transform:`translateY(${up?-110:110}vh) rotate(${Math.random()*360}deg)`}],{duration:4000+Math.random()*3000}).onfinish=()=>s.remove()}
+const burst=()=>{for(let i=0;i<50;i++)setTimeout(()=>fly(['🎉','🌸','✨','💖','🎈'][i%5]),i*60)};
+setInterval(()=>fly(['💗','✨','🤍'][Math.floor(Math.random()*3)],true),700);
+$('env').onclick=()=>{$('env').disabled=true;$('env').classList.add('open');$('music').click();setTimeout(()=>{$('intro').hidden=true;$('pop').hidden=false;burst()},2200)};
+$('go').onclick=()=>{$('pop').hidden=true;document.querySelector('main').hidden=false;scrollTo(0,0)};
+$('music').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('music').textContent='Play our song';return}ctx=ctx||new AudioContext();ctx.resume();play();timer=setInterval(play,2600);$('music').textContent='Pause the tune'};
+const main=document.querySelector('main'),last=main.lastElementChild;
+function add(html){const s=document.createElement('section');s.innerHTML=html;main.insertBefore(s,last);return s}
+const game=add('<h2>Catch 7 hearts</h2><p id="score" aria-live="polite">0 of 7</p><div style="position:relative;height:16rem"><button id="heart" aria-label="Catch the heart" style="position:absolute;left:40%;top:40%;font-size:2rem">💖</button></div>');
+let n=0;const h=game.querySelector('#heart');
+h.onclick=()=>{n++;burstSmall();if(n<7){$('score').textContent=n+' of 7';h.style.left=Math.random()*75+'%';h.style.top=Math.random()*75+'%'}else{$('score').textContent='You caught them all. Mine was already yours 🤍';h.hidden=true;burst()}};
+function burstSmall(){for(let i=0;i<5;i++)fly('💗',true)}
+const box=add('<h2>Pick a gift box</h2><div class="stars"></div><p aria-live="polite">Choose one.</p>');
+['A big virtual hug, if you want one 🤗','A wish that your favourite food finds you today 🍰','A promise to cheer for you in every exam 📚'].forEach(t=>{const b=document.createElement('button');b.textContent='🎁';b.setAttribute('aria-label','Gift box');b.onclick=()=>{box.querySelector('p').textContent=t;burstSmall()};box.querySelector('.stars').append(b)});
+const all=[...main.children];all.forEach((s,i)=>{s.hidden=i>0;if(i<all.length-1){const b=document.createElement('button');b.textContent='Next surprise 🎁';b.style.marginTop='2rem';b.onclick=()=>{s.hidden=true;all[i+1].hidden=false;scrollTo(0,0);burstSmall()};s.append(b)}});
+</script><div id="yt" style="position:fixed;right:8px;bottom:8px;width:200px;height:200px;z-index:20;visibility:hidden"><div id="p"></div></div>
+<script>
+let player,ready=false;
+function onYouTubeIframeAPIReady(){player=new YT.Player('p',{width:200,height:200,videoId:'wRqJVxxA08c',playerVars:{start:27,playsinline:1},events:{onReady:()=>ready=true,onStateChange:e=>{document.getElementById('music').textContent=e.data===1?'Pause our song':'Play our song';if(e.data===0){player.seekTo(27);player.playVideo()}}}})}
+document.getElementById('music').onclick=()=>{document.getElementById('yt').style.visibility='visible';if(!ready)return;player.getPlayerState()===1?player.pauseVideo():player.playVideo()};
+document.body.style.paddingBottom='220px';
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body></html>

@@ -113,12 +113,36 @@ function burstSmall(){for(let i=0;i<5;i++)fly('💗',true)}
 const box=add('<h2>Pick a gift box</h2><div class="stars"></div><p aria-live="polite">Choose one.</p>');
 ['A big virtual hug, if you want one 🤗','A wish that your favourite food finds you today 🍰','A promise to cheer for you in every exam 📚'].forEach(t=>{const b=document.createElement('button');b.textContent='🎁';b.setAttribute('aria-label','Gift box');b.onclick=()=>{box.querySelector('p').textContent=t;burstSmall()};box.querySelector('.stars').append(b)});
 const all=[...main.children];all.forEach((s,i)=>{s.hidden=i>0;if(i<all.length-1){const b=document.createElement('button');b.textContent='Next surprise 🎁';b.style.marginTop='2rem';b.onclick=()=>{s.hidden=true;all[i+1].hidden=false;scrollTo(0,0);burstSmall()};s.append(b)}});
-</script><div id="sp" style="position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:20;visibility:hidden;border-radius:12px;overflow:hidden"><div id="p"></div></div>
+</script><div id="sp" style="position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:112px;height:63px;z-index:20;visibility:hidden;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px #0008"><div id="p"></div></div>
 <script>
-let ctrl,started=false,sought=false;const END=9999;
-window.onSpotifyIframeApiReady=A=>{A.createController(document.getElementById('p'),{uri:'spotify:track:6rPDrn83Edjzk3MCwRIoBI',width:'100%',height:80},c=>{ctrl=c;c.addListener('playback_update',e=>{const d=e.data;if(d&&!d.isPaused&&!sought&&d.position<5000&&!d.isBuffering){sought=true;c.seek(17)}if(d&&d.position>=END*1000){c.pause();c.seek(17)}document.getElementById('music').textContent=d&&!d.isPaused?'Pause our song':'Play our song'})})};
-document.getElementById('music').onclick=()=>{document.getElementById('sp').style.visibility='visible';if(!ctrl)return;if(!started){started=true;ctrl.loadUri('spotify:track:6rPDrn83Edjzk3MCwRIoBI',false,17);setTimeout(()=>ctrl.play(),600)}else ctrl.togglePlay()};
-document.body.style.paddingBottom='110px';
+/* ====== MUSIC SETTINGS: change only these three lines ====== */
+const YT_URL='https://youtu.be/wRqJVxxA08c'; // any youtube.com / youtu.be link, or just the 11-character video ID
+const START=26;                          // second at which the song starts
+const END=0;                             // second at which it loops back to START (0 = play to the end, then loop)
+/* =========================================================== */
+const vid=(YT_URL.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)||[])[1]||(/^[\w-]{11}$/.test(YT_URL)?YT_URL:null);
+let yt,ytReady=false,wantPlay=false,playing=false;
+const setLabel=()=>{$('music').textContent=playing?'Pause our song':'Play our song'};
+window.onYouTubeIframeAPIReady=()=>{
+  if(!vid)return;
+  yt=new YT.Player('p',{width:'100%',height:'100%',videoId:vid,
+    playerVars:{start:START,playsinline:1,rel:0,modestbranding:1},
+    events:{
+      onReady:()=>{ytReady=true;if(wantPlay)yt.playVideo()},
+      onStateChange:e=>{
+        playing=e.data===YT.PlayerState.PLAYING;setLabel();
+        if(e.data===YT.PlayerState.ENDED){yt.seekTo(START,true);yt.playVideo()}
+      }
+    }});
+  if(END>0)setInterval(()=>{if(ytReady&&playing&&yt.getCurrentTime()>=END)yt.seekTo(START,true)},500);
+};
+$('music').onclick=()=>{
+  $('sp').style.visibility='visible';
+  if(!vid)return;
+  if(!ytReady){wantPlay=true;return}
+  playing?yt.pauseVideo():yt.playVideo();
+};
+document.body.style.paddingBottom='90px';
 </script>
-<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+<script src="https://www.youtube.com/iframe_api" async></script>
 </body></html>
